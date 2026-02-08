@@ -1,0 +1,42 @@
+run:
+  name: ssd_random
+  out_dir: results
+
+paths:
+  train_csv: data/train_ssd_random.csv
+  test_csv: data/test_ssd_random.csv
+
+  model_ckpt: Models/last_model_ssd_random.pt   # optional legacy path
+  prediction_csv: data/pred_ssd_random.csv      # optional legacy path
+  metrics_txt: data/model_ssd_random_metrics.txt # optional legacy path
+
+preprocess:
+  contamination: 0.02
+  target_cols: [iops, lat]
+  feature_cols: [block_size, n_jobs, iodepth, read_fraction, io_type]
+  io_type_read_value: read
+
+  # target transform: log -> standardize
+  target_log: true
+
+training:
+  epochs: 20000
+  batch_size: 3030
+  learning_rate: 1.0e-3
+  seed: 42
+
+model:
+  num_features: 2
+  max_period: 1000
+  scheduler_kwargs:
+    clip_sample: false
+
+  cond_emb_size: 300
+  time_emb_size: 500
+  body_kwargs:
+    n_hidden: 1000
+    depth: 3
+
+wandb:
+  enabled: false
+  project: diploma

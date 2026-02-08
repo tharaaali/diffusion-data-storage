@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.env
+wandb/
+results/*
+!results/.gitkeep
+Models/
+data/pred_*.csv
+*.pt
+*.pth
